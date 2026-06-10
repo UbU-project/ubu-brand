@@ -1,0 +1,24 @@
+name: Codegen Task
+description: Track generated asset metadata or repository-maintenance work.
+title: "[codegen] "
+labels:
+  - codegen
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for repository-maintenance tasks only. Runtime code and app work belong elsewhere.
+  - type: textarea
+    id: task
+    attributes:
+      label: Task
+      description: What needs to be generated or updated?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: What must be true when this is complete?
+    validations:
+      required: true

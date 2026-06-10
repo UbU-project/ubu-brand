@@ -1,0 +1,27 @@
+name: Design Sync
+description: Coordinate approved brand asset updates.
+title: "[design-sync] "
+labels:
+  - design-sync
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What design decision or asset update needs coordination?
+    validations:
+      required: true
+  - type: textarea
+    id: assets
+    attributes:
+      label: Affected Assets
+      description: List paths or expected filenames.
+    validations:
+      required: false
+  - type: textarea
+    id: approval
+    attributes:
+      label: Approval Notes
+      description: Link or describe the approval source for the asset decision.
+    validations:
+      required: false

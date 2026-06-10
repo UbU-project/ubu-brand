@@ -1,0 +1,27 @@
+name: Contract Change
+description: Propose a change that affects downstream consumers.
+title: "[contract] "
+labels:
+  - contract
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed Change
+      description: What public path, filename, license note, or usage expectation changes?
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Downstream Impact
+      description: Which consumers or repositories may need updates?
+    validations:
+      required: true
+  - type: textarea
+    id: migration
+    attributes:
+      label: Migration Notes
+      description: How should consumers adapt?
+    validations:
+      required: false

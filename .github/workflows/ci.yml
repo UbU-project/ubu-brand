@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  structure:
+    name: Check repository structure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify required files and directories
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          required_paths=(
+            "README.md"
+            "LICENSE"
+            "ASSET-LICENSE.md"
+            "TRADEMARK-POLICY-TODO.md"
+            "CONTRIBUTING.md"
+            "CHANGELOG.md"
+            "assets/logo"
+            "assets/logo/README.md"
+            "docs/usage.md"
+            ".github/workflows/ci.yml"
+            ".github/ISSUE_TEMPLATE/codegen-task.yml"
+            ".github/ISSUE_TEMPLATE/contract-change.yml"
+            ".github/ISSUE_TEMPLATE/bug.yml"
+            ".github/ISSUE_TEMPLATE/design-sync.yml"
+            ".github/pull_request_template.md"
+          )
+
+          for path in "${required_paths[@]}"; do
+            test -e "$path" || {
+              echo "Missing required path: $path"
+              exit 1
+            }
+          done
+
+          if [[ ! -f "assets/logo/ubu.phase0.logo.png" ]]; then
+            grep -qi "approved Phase 0 logo" "assets/logo/README.md" || {
+              echo "Logo file is absent and assets/logo/README.md lacks copy instruction"
+              exit 1
+            }
+          fi
